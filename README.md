@@ -42,4 +42,4 @@ The server listens on `process.env.PORT` or port `3000` by default (`http://loca
 - Server-managed fields (`id`, `createdAt`, `updatedAt`) and unknown fields sent by the client are ignored.
 
 ## AI Usage Statement
-Used Gemini to structure the project steps, draft modular Node.js code/validation, and prepare documentation; all endpoints and responses were tested locally.
+Used Gemini to structure the project steps
