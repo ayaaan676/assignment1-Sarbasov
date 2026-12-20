@@ -1,0 +1,124 @@
+{
+  "info": {
+    "name": "Assignment 1 - Books API (Sarbasov Ayan, SE2538)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET / (API Info)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/"
+      }
+    },
+    {
+      "name": "2. GET /api/books (List All)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/books"
+      }
+    },
+    {
+      "name": "3. GET /api/books?author=... (Filter)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/books?author=Martin Fowler",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "books"],
+          "query": [{ "key": "author", "value": "Martin Fowler" }]
+        }
+      }
+    },
+    {
+      "name": "4. GET /api/books/:id (Get One)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/books/11111111-1111-4111-8111-111111111101"
+      }
+    },
+    {
+      "name": "5. POST /api/books (Create)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Go in Action\",\n  \"author\": \"William Kennedy\",\n  \"year\": 2016,\n  \"isRead\": false\n}"
+        },
+        "url": "http://localhost:3000/api/books"
+      }
+    },
+    {
+      "name": "6. PUT /api/books/:id (Replace)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Clean Code (Updated)\",\n  \"author\": \"Robert C. Martin\",\n  \"year\": 2008,\n  \"isRead\": true\n}"
+        },
+        "url": "http://localhost:3000/api/books/11111111-1111-4111-8111-111111111101"
+      }
+    },
+    {
+      "name": "7. PATCH /api/books/:id (Partial Update)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isRead\": true\n}"
+        },
+        "url": "http://localhost:3000/api/books/11111111-1111-4111-8111-111111111102"
+      }
+    },
+    {
+      "name": "8. DELETE /api/books/:id (Delete)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/books/11111111-1111-4111-8111-111111111105"
+      }
+    },
+    {
+      "name": "Error: Invalid JSON (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{ invalid json"
+        },
+        "url": "http://localhost:3000/api/books"
+      }
+    },
+    {
+      "name": "Error: Validation Failed (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"\",\n  \"year\": 1200,\n  \"isRead\": \"yes\"\n}"
+        },
+        "url": "http://localhost:3000/api/books"
+      }
+    },
+    {
+      "name": "Error: Record Not Found (404)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/books/non-existent-id"
+      }
+    },
+    {
+      "name": "Error: Method Not Allowed (405)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/books"
+      }
+    }
+  ]
+}
